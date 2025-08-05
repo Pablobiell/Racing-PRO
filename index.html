@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Números de Peito</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-trophy"></i> Gerador de Números de Peito</h1>
+                <p>Gere números de peito profissionais a partir dos dados dos participantes</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Enviar CSV</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Enviar Modelo</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Visualizar</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Exportar PDF</div>
+                </div>
+            </div>
+
+            <!-- Step 1: CSV Upload -->
+            <div class="step-content active" id="step-1">
+                <div class="card">
+                    <h2><i class="fas fa-file-csv"></i> Enviar Dados dos Participantes</h2>
+                    <p>Envie um arquivo CSV contendo as informações dos participantes. Colunas obrigatórias: "N°" (número) e "Nome".</p>
+                    
+                    <div class="upload-area" id="csv-upload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Arraste o arquivo CSV aqui ou clique para procurar</h3>
+                        <p>Aceita apenas arquivos .csv</p>
+                        <input type="file" id="csv-file" accept=".csv" hidden>
+                    </div>
+
+                    <div class="validation-results" id="csv-validation" style="display: none;">
+                        <div class="validation-header">
+                            <h3>Resultados da Validação</h3>
+                        </div>
+                        <div class="validation-content" id="validation-content"></div>
+                    </div>
+
+                    <div class="data-preview" id="data-preview" style="display: none;">
+                        <h3>Visualização dos Dados</h3>
+                        <div class="preview-stats" id="preview-stats"></div>
+                        <div class="preview-table" id="preview-table"></div>
+                    </div>
+
+                    <button class="btn btn-primary" id="next-to-template" disabled>
+                        Próximo: Enviar Modelo <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Template Upload -->
+            <div class="step-content" id="step-2">
+                <div class="card">
+                    <h2><i class="fas fa-image"></i> Enviar Modelo do Número de Peito</h2>
+                    <p>Envie a imagem modelo base para seus números de peito. O sistema irá analisar e substituir o texto preservando o estilo original.</p>
+                    
+                    <div class="upload-area" id="template-upload">
+                        <i class="fas fa-image"></i>
+                        <h3>Arraste a imagem do modelo aqui ou clique para procurar</h3>
+                        <p>Aceita arquivos .jpg, .png, .gif</p>
+                        <input type="file" id="template-file" accept="image/*" hidden>
+                    </div>
+
+                    <div class="template-preview" id="template-preview" style="display: none;">
+                        <h3>Visualização do Modelo</h3>
+                        <div class="template-image-container">
+                            <img id="template-image" alt="Visualização do modelo">
+                        </div>
+                        <div class="template-info" id="template-info"></div>
+                    </div>
+
+                    <div class="text-customization" id="text-customization" style="display: none;">
+                        <h3><i class="fas fa-palette"></i> Personalização do Texto</h3>
+                        <p>Personalize como o número e nome do participante aparecerão nos seus números de peito.</p>
+                        
+                        <div class="customization-panels">
+                            <!-- Number Customization -->
+                            <div class="customization-panel">
+                                <h4><i class="fas fa-hashtag"></i> Número do Participante</h4>
+                                <div class="control-row">
+                                    <div class="control-group">
+                                        <label for="number-font-size">Tamanho da Fonte:</label>
+                                        <input type="range" id="number-font-size" min="20" max="150" value="80" step="2">
+                                        <span id="number-font-size-value">80px</span>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="number-font-family">Fonte:</label>
+                                        <select id="number-font-family">
+                                            <option value="Arial">Arial</option>
+                                            <option value="Helvetica">Helvetica</option>
+                                            <option value="Impact">Impact</option>
+                                            <option value="Georgia">Georgia</option>
+                                            <option value="Times New Roman">Times New Roman</option>
+                                            <option value="Courier New">Courier New</option>
+                                            <option value="Verdana">Verdana</option>
+                                            <option value="Trebuchet MS">Trebuchet MS</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="number-font-weight">Peso:</label>
+                                        <select id="number-font-weight">
+                                            <option value="normal">Normal</option>
+                                            <option value="bold" selected>Negrito</option>
+                                            <option value="900">Extra Negrito</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="control-row">
+                                    <div class="control-group">
+                                        <label for="number-color">Cor do Texto:</label>
+                                        <input type="color" id="number-color" value="#000000">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="number-stroke-color">Cor do Contorno:</label>
+                                        <input type="color" id="number-stroke-color" value="#ffffff">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="number-stroke-width">Largura do Contorno:</label>
+                                        <input type="range" id="number-stroke-width" min="0" max="8" value="2" step="1">
+                                        <span id="number-stroke-width-value">2px</span>
+                                    </div>
+                                </div>
+                                <div class="control-row">
+                                    <div class="control-group">
+                                        <label for="number-position-x">Posição Horizontal:</label>
+                                        <input type="range" id="number-position-x" min="0" max="100" value="50" step="1">
+                                        <span id="number-position-x-value">50%</span>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="number-position-y">Posição Vertical:</label>
+                                        <input type="range" id="number-position-y" min="0" max="100" value="35" step="1">
+                                        <span id="number-position-y-value">35%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Name Customization -->
+                            <div class="customization-panel">
+                                <h4><i class="fas fa-user"></i> Nome do Participante</h4>
+                                <div class="control-row">
+                                    <div class="control-group">
+                                        <label for="name-font-size">Tamanho da Fonte:</label>
+                                        <input type="range" id="name-font-size" min="12" max="80" value="32" step="2">
+                                        <span id="name-font-size-value">32px</span>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="name-font-family">Fonte:</label>
+                                        <select id="name-font-family">
+                                            <option value="Arial">Arial</option>
+                                            <option value="Helvetica">Helvetica</option>
+                                            <option value="Impact">Impact</option>
+                                            <option value="Georgia">Georgia</option>
+                                            <option value="Times New Roman">Times New Roman</option>
+                                            <option value="Courier New">Courier New</option>
+                                            <option value="Verdana">Verdana</option>
+                                            <option value="Trebuchet MS">Trebuchet MS</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="name-font-weight">Peso:</label>
+                                        <select id="name-font-weight">
+                                            <option value="normal">Normal</option>
+                                            <option value="bold" selected>Negrito</option>
+                                            <option value="900">Extra Negrito</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="control-row">
+                                    <div class="control-group">
+                                        <label for="name-color">Cor do Texto:</label>
+                                        <input type="color" id="name-color" value="#000000">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="name-stroke-color">Cor do Contorno:</label>
+                                        <input type="color" id="name-stroke-color" value="#ffffff">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="name-stroke-width">Largura do Contorno:</label>
+                                        <input type="range" id="name-stroke-width" min="0" max="6" value="1" step="1">
+                                        <span id="name-stroke-width-value">1px</span>
+                                    </div>
+                                </div>
+                                <div class="control-row">
+                                    <div class="control-group">
+                                        <label for="name-position-x">Posição Horizontal:</label>
+                                        <input type="range" id="name-position-x" min="0" max="100" value="50" step="1">
+                                        <span id="name-position-x-value">50%</span>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="name-position-y">Posição Vertical:</label>
+                                        <input type="range" id="name-position-y" min="0" max="100" value="75" step="1">
+                                        <span id="name-position-y-value">75%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-section">
+                            <h4><i class="fas fa-eye"></i> Visualização ao Vivo</h4>
+                            <div class="live-preview-container">
+                                <canvas id="live-preview-canvas"></canvas>
+                                <div class="preview-info">
+                                    <p>Visualização mostra: <strong>Número de Peito de Exemplo</strong></p>
+                                    <button class="btn btn-secondary" id="refresh-preview">
+                                        <i class="fas fa-sync-alt"></i> Atualizar Visualização
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preset-section">
+                            <h4><i class="fas fa-magic"></i> Predefinições Rápidas</h4>
+                            <div class="preset-buttons">
+                                <button class="btn btn-preset" data-preset="large-number">Número Grande</button>
+                                <button class="btn btn-preset" data-preset="balanced">Equilibrado</button>
+                                <button class="btn btn-preset" data-preset="name-focus">Foco no Nome</button>
+                                <button class="btn btn-preset" data-preset="minimal">Minimalista</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" id="back-to-csv">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <button class="btn btn-primary" id="next-to-preview" disabled>
+                            Gerar Visualizações <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Preview -->
+            <div class="step-content" id="step-3">
+                <div class="card">
+                    <h2><i class="fas fa-eye"></i> Visualizar Números de Peito Gerados</h2>
+                    <p>Revise os números de peito gerados antes de exportar para PDF.</p>
+                    
+                    <div class="preview-controls">
+                        <div class="control-group">
+                            <label for="preview-size">Tamanho da Visualização:</label>
+                            <select id="preview-size">
+                                <option value="small">Pequeno</option>
+                                <option value="medium" selected>Médio</option>
+                                <option value="large">Grande</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <span class="preview-count" id="preview-count">0 números de peito gerados</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-container" id="generation-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-text" id="progress-text">Gerando números de peito...</div>
+                    </div>
+
+                    <div class="preview-grid" id="preview-grid"></div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" id="back-to-template">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <button class="btn btn-primary" id="next-to-export" disabled>
+                            Exportar para PDF <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Export -->
+            <div class="step-content" id="step-4">
+                <div class="card">
+                    <h2><i class="fas fa-file-pdf"></i> Exportar para PDF</h2>
+                    <p>Configure suas configurações de exportação PDF e baixe os números de peito para impressão.</p>
+                    
+                    <div class="export-settings">
+                        <div class="setting-group">
+                            <label for="page-size">Tamanho da Página:</label>
+                            <select id="page-size">
+                                <option value="a4">A4</option>
+                                <option value="letter">Carta</option>
+                                <option value="legal">Ofício</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label for="bibs-per-page">Números por Página:</label>
+                            <select id="bibs-per-page">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="4" selected>4</option>
+                                <option value="6">6</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label for="margin">Margem (mm):</label>
+                            <input type="number" id="margin" value="10" min="0" max="50">
+                        </div>
+                    </div>
+
+                    <div class="export-preview" id="export-preview">
+                        <h3>Visualização do PDF</h3>
+                        <div class="pdf-stats" id="pdf-stats"></div>
+                    </div>
+
+                    <div class="progress-container" id="export-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="export-progress-fill"></div>
+                        </div>
+                        <div class="progress-text" id="export-progress-text">Gerando PDF...</div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" id="back-to-preview">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <button class="btn btn-success" id="download-pdf" disabled>
+                            <i class="fas fa-download"></i> Baixar PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Race Bib Generator. Built with ❤️ for race organizers.</p>
+        </footer>
+    </div>
+
+    <!-- Hidden canvas for image processing -->
+    <label for="fontSize">Tamanho do número:</label>
+<input type="number" id="fontSize" value="80" min="10" max="300">
+<br>
+<canvas id="processing-canvas" style="display: none;"></canvas>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/csv-processor.js"></script>
+    <script src="js/text-customization.js"></script>
+    <script src="js/image-generator.js"></script>
+    <script src="js/pdf-exporter.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
